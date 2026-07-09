@@ -5,6 +5,6 @@
   "description": "Removes the backpack encumbrance soft-limit so you can carry unlimited items with no movement/jump debuff. Disables leaderboard score upload for the run via WK_huoyan1231COMLib.",
   "dependencies": [
     "BepInEx-BepInExPack-5.4.2100",
-    "huoyan1231-WK_huoyan1231COMLib-1.0.1"
+    "huoyan1231-WK_huoyan1231COMLib-1.0.0"
   ]
 }
