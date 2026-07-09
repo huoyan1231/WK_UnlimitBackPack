@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net471</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>WK_UnlimitBackPack</AssemblyName>
+    <RootNamespace>WK_UnlimitBackPack</RootNamespace>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <!-- Game & BepInEx references (local copies in Lib/) — not bundled into output -->
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(MSBuildThisFileDirectory)Lib\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(MSBuildThisFileDirectory)Lib\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(MSBuildThisFileDirectory)Lib\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(MSBuildThisFileDirectory)Lib\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(MSBuildThisFileDirectory)Lib\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>$(MSBuildThisFileDirectory)Lib\UnityEngine.AudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(MSBuildThisFileDirectory)Lib\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Game assembly (current build from the installed game) -->
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(MSBuildThisFileDirectory)Lib\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- WK_huoyan1231COMLib — provided at runtime by the COMLib mod (declared dependency). -->
+    <Reference Include="WK_huoyan1231COMLib">
+      <HintPath>$(MSBuildThisFileDirectory)Lib\WK_huoyan1231COMLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Strip .NET Framework facade assemblies that the SDK copies into the output.
+       A BepInEx plugin only needs its own DLL; the engine/BepInEx provides the rest. -->
+  <Target Name="CleanOutputFacades" AfterTargets="Build">
+    <ItemGroup>
+      <_FacadeDlls Include="$(OutDir)System.*.dll" />
+    </ItemGroup>
+    <Delete Files="@(_FacadeDlls)" Condition="'@(_FacadeDlls)' != ''" />
+  </Target>
+
+</Project>
